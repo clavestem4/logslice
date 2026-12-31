@@ -15,6 +15,8 @@ from logslice.slice import slice_file
 def parse_dt(value: str) -> datetime:
     """Parse a datetime string from the CLI (ISO-8601, with or without T)."""
     for fmt in (
+        "%Y-%m-%dT%H:%M:%S.%f",
+        "%Y-%m-%d %H:%M:%S.%f",
         "%Y-%m-%dT%H:%M:%S",
         "%Y-%m-%d %H:%M:%S",
         "%Y-%m-%dT%H:%M",
@@ -71,7 +73,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             args.file,
             start=args.start,
             end=args.end,
-            min_severity=args.level,
+            min_level=args.level,
         )
     except OSError as exc:
         print(f"logslice: error: {exc}", file=sys.stderr)
