@@ -48,7 +48,7 @@ def filter_by_severity(
     max_rank = severity_rank(max_level) if max_level else 999
 
     for entry in entries:
-        rank = severity_rank(entry.level) if entry.level else -1
+        rank = severity_rank(entry.severity) if entry.severity else -1
         if rank < min_rank or rank > max_rank:
             continue
         yield entry
